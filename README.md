@@ -10,7 +10,7 @@ Buttons link to GitHub's *latest release* URLs, so new app releases need no webs
 
 | Platform | URL |
 |---|---|
-| macOS (Apple Silicon) | `https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-macOS-arm64.dmg` |
+| macOS (Apple Silicon) | `https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-macOS-arm64.zip` |
 | Windows 10/11 x64 | `https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-Windows-x64-Setup.exe` |
 
 The version number, release date and file sizes are read from the GitHub API at page load (falls back to the version in `src/config.js`).

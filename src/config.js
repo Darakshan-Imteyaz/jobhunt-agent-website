@@ -7,7 +7,7 @@ export const REPO_URL = `https://github.com/${OWNER}/${REPO}`
 export const RELEASES_URL = `${REPO_URL}/releases`
 export const LATEST_RELEASE_URL = `${REPO_URL}/releases/latest`
 export const ASSETS = {
-  mac: 'JobHuntAgent-macOS-arm64.dmg',
+  mac: 'JobHuntAgent-macOS-arm64.zip',
   win: 'JobHuntAgent-Windows-x64-Setup.exe',
   sums: 'SHA256SUMS.txt',
 }
