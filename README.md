@@ -27,8 +27,8 @@ npm run preview   # serve the production build
 
 ## Deploy
 
-* **GitHub Pages** (configured): every push to `main` builds and deploys via `.github/workflows/pages.yml`.
-* **Vercel** (optional): import this repo at vercel.com/new — `vercel.json` already sets the Vite build (`npm run build` → `dist`). No environment variables are needed.
+* **Vercel** (live): https://jobhunt-agent.vercel.app — the Vercel project is connected to this repo; every push to `main` deploys to production.
+* Build settings live in `vercel.json` (Vite, `npm run build` → `dist`). No environment variables are needed.
 
 ## Structure
 

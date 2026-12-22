@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darakshan-imteyaz.github.io/jobhunt-agent-website/sitemap.xml
+Sitemap: https://jobhunt-agent.vercel.app/sitemap.xml
