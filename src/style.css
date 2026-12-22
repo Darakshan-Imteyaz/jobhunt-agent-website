@@ -212,6 +212,7 @@ p { margin: 0; }
 .dl-card b { font-size: 18px; display: block; }
 .dl-card small { color: var(--text-3); font-size: 13.5px; }
 .dl-card .arrow { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #0b0d13; font-weight: 900; font-size: 18px; flex-shrink: 0; }
+.dl.unavailable { opacity: .55; cursor: not-allowed; pointer-events: none; transform: none; box-shadow: none; }
 .install-notes { margin-top: 26px; display: grid; gap: 8px; color: var(--text-2); font-size: 14.5px; }
 
 /* faq */

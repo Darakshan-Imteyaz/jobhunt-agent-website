@@ -84,6 +84,18 @@ fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`, { headers
     const win = find(ASSETS.win)
     if (mac) $('[data-size="mac"]').textContent = fmtSize(mac.size)
     if (win) $('[data-size="win"]').textContent = fmtSize(win.size)
+    // Never leave a dead download link: if the latest release lacks an installer, say so instead.
+    for (const [key, asset] of [['mac', mac], ['win', win]]) {
+      if (asset) continue
+      $$(`.dl[data-os="${key}"]`).forEach((el) => {
+        el.classList.add('unavailable')
+        el.removeAttribute('href')
+        el.setAttribute('aria-disabled', 'true')
+        el.title = 'This installer is not part of the latest release yet — see all releases'
+        const small = el.querySelector('small')
+        if (small) small.textContent = 'Not available in the latest release yet'
+      })
+    }
   })
   .catch(() => { /* offline or rate-limited: static fallback version stays, links still work */ })
 
