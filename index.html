@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JobHunt Agent — Private AI job search for macOS &amp; Windows</title>
+  <meta name="description" content="JobHunt Agent is a free, local-first desktop app that finds jobs from 15+ legitimate sources, merges duplicate listings, explains your match score, tracks whether jobs are still open and manages your applications. No account, no paid AI subscription." />
+  <meta name="keywords" content="job search app, AI job matching, job tracker, resume matching, desktop job search, local-first, privacy, macOS, Windows" />
+  <meta name="theme-color" content="#0d0f15" />
+  <link rel="canonical" href="https://darakshan-imteyaz.github.io/jobhunt-agent-website/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JobHunt Agent — Private AI job search for macOS &amp; Windows" />
+  <meta property="og:description" content="Finds jobs across 15+ sources, merges duplicates, explains every match and tracks your applications — locally, for free." />
+  <meta property="og:image" content="https://darakshan-imteyaz.github.io/jobhunt-agent-website/og.png" />
+  <meta property="og:url" content="https://darakshan-imteyaz.github.io/jobhunt-agent-website/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"JobHunt Agent","applicationCategory":"BusinessApplication",
+   "operatingSystem":"macOS 11+ (Apple Silicon), Windows 10/11 (64-bit)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+   "softwareVersion":"0.1.0","downloadUrl":"https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest",
+   "description":"Local-first desktop job-hunting agent: multi-source job discovery, duplicate detection, explainable matching, job status monitoring and application tracking."}
+  </script>
+  <link rel="preload" as="image" href="./screens/dashboard-dark.webp" fetchpriority="high" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+      <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20M5.78 5.78A7 7 0 0 0 9 19h9a5 5 0 0 0 1.71-.3M22 14.5A5 5 0 0 0 18 10h-1.26A8 8 0 0 0 8.7 4.37"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" aria-label="JobHunt Agent home">
+        <img src="./favicon.svg" width="30" height="30" alt="" />
+        <span>JobHunt Agent</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#sources">Sources</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="gh-link" href="https://github.com/Darakshan-Imteyaz/jobhunt-agent" rel="noopener" aria-label="Source code on GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#sources">Sources</a>
+      <a href="#privacy">Privacy</a><a href="#requirements">Requirements</a><a href="#faq">FAQ</a><a href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="pulse"></span>Free &amp; open source · <span data-version>v0.1.0</span></span>
+          <h1>Your private <span class="grad">AI job-hunting agent</span>, on your own computer.</h1>
+          <p class="lead">
+            JobHunt Agent reads your resume, searches 15+ legitimate job sources worldwide, merges duplicate listings into one card,
+            explains exactly why each job fits you, keeps checking whether it's still open — and tracks every application.
+            No account. No paid AI subscription. Your data never leaves your machine.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg dl" data-os="mac" href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-macOS-arm64.dmg">
+              <svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.77-.79-2.91-.77-1.5.02-2.88.87-3.65 2.21-1.56 2.7-.4 6.7 1.12 8.89.74 1.07 1.63 2.28 2.79 2.23 1.12-.04 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.96-1.09 2.7-2.17.85-1.24 1.2-2.45 1.22-2.51-.03-.01-2.33-.9-2.35-3.55zM14.15 6.03c.62-.75 1.03-1.78.92-2.82-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+              <span><b>Download for macOS</b><small>Apple Silicon · .dmg</small></span>
+            </a>
+            <a class="btn btn-dark btn-lg dl" data-os="win" href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-Windows-x64-Setup.exe">
+              <svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.5-1v7H3v-6zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              <span><b>Download for Windows</b><small>Windows 10/11 · .exe</small></span>
+            </a>
+          </div>
+          <p class="hero-note"><span data-version>v0.1.0</span> · Free · No sign-up · <a href="#requirements">System requirements</a></p>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.15s">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>JobHunt Agent</span></div>
+            <picture>
+              <img src="./screens/dashboard-dark.webp" width="1600" height="1000" alt="JobHunt Agent dashboard showing discovered jobs, high matches, the application pipeline and source health" />
+            </picture>
+          </div>
+          <div class="float-card fc-1">
+            <span class="score-dot">86%</span>
+            <div><b>Frontend Developer</b><small>Matched: React, JavaScript, TypeScript</small></div>
+          </div>
+          <div class="float-card fc-2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            <div><b>4 listings → 1 job</b><small>Duplicates merged across sources</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="sources-strip container reveal">
+        Finds jobs via official APIs &amp; feeds:
+        <span>Greenhouse</span><span>Lever</span><span>Ashby</span><span>SmartRecruiters</span><span>Workable</span><span>Personio</span>
+        <span>Recruitee</span><span>Remotive</span><span>Himalayas</span><span>We Work Remotely</span><span>Remote OK</span><span>Jobicy</span>
+        <span>Arbeitnow</span><span>Hacker News</span><span>+ LinkedIn alerts</span>
+      </p>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section problem">
+      <div class="container two-col">
+        <div class="reveal">
+          <span class="kicker">The problem</span>
+          <h2>Job hunting means ten tabs, the same job five times, and listings that closed weeks ago.</h2>
+        </div>
+        <ul class="pain reveal" style="--d:.1s">
+          <li><b>Scattered.</b> Openings live on company career pages, ATS boards, remote boards, community threads and alert e-mails.</li>
+          <li><b>Duplicated.</b> One vacancy shows up on many sites with different URLs — so you review it again and again.</li>
+          <li><b>Stale.</b> Many listings are already closed or broken by the time you apply.</li>
+          <li><b>Opaque.</b> "Recommended for you" never says why, or what's missing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Features</span>
+          <h2>Everything a serious job search needs — in one desktop app</h2>
+          <p>Built for any profession: developers, analysts, designers, product, marketing, HR, operations and more.</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal"><div class="f-ico"><svg><use href="#i-file"/></svg></div><h3>Resume → profile</h3>
+            <p>Upload a PDF or DOCX. It extracts skills, experience, education and suggests target roles. Correct anything — your edits drive every search.</p></article>
+          <article class="feature reveal" style="--d:.05s"><div class="f-ico"><svg><use href="#i-globe"/></svg></div><h3>Multi-source discovery</h3>
+            <p>Searches company boards (Greenhouse, Lever, Ashby…), remote boards and community threads — worldwide or by country, city and remote scope.</p></article>
+          <article class="feature reveal" style="--d:.1s"><div class="f-ico"><svg><use href="#i-layers"/></svg></div><h3>Duplicate-free results</h3>
+            <p>The same vacancy from several sites becomes one canonical card with every original link attached. Repeat scans never re-announce old jobs.</p></article>
+          <article class="feature reveal"><div class="f-ico"><svg><use href="#i-target"/></svg></div><h3>Explainable match score</h3>
+            <p>0–100 score with matched and missing skills, experience gap, seniority, location and salary fit — no black box, no inflated numbers.</p></article>
+          <article class="feature reveal" style="--d:.05s"><div class="f-ico"><svg><use href="#i-activity"/></svg></div><h3>Is it still open?</h3>
+            <p>Monitors listings and official boards, marking jobs active, closed, expired or unverifiable — with the evidence and a confidence level.</p></article>
+          <article class="feature reveal" style="--d:.1s"><div class="f-ico"><svg><use href="#i-kanban"/></svg></div><h3>Application tracker</h3>
+            <p>Kanban board from Saved to Offer, notes, application and interview dates, follow-up reminders and a full history. Scans never overwrite it.</p></article>
+          <article class="feature reveal"><div class="f-ico"><svg><use href="#i-building"/></svg></div><h3>Company research</h3>
+            <p>About, industry, size, headquarters and careers page from the official website and Wikidata — every fact with its source.</p></article>
+          <article class="feature reveal" style="--d:.05s"><div class="f-ico"><svg><use href="#i-mail"/></svg></div><h3>Public recruiter contacts</h3>
+            <p>Only contacts that are publicly listed, labelled Verified / Publicly listed / Unverified. Never guessed, never invented.</p></article>
+          <article class="feature reveal" style="--d:.1s"><div class="f-ico"><svg><use href="#i-clock"/></svg></div><h3>Runs on autopilot</h3>
+            <p>Scheduled scans (30 min to daily) and desktop notifications for genuinely new, high-match jobs — while the app is open.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">How it works</span>
+          <h2>From resume to shortlist in four steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="n">1</span><h3>Upload your resume</h3><p>Parsed locally into an editable profile: skills, ~years of experience, seniority and suggested roles.</p></li>
+          <li class="step reveal" style="--d:.05s"><span class="n">2</span><h3>Set preferences</h3><p>Roles, countries &amp; cities (Bengaluru = Bangalore), remote/hybrid, experience range, salary and schedule.</p></li>
+          <li class="step reveal" style="--d:.1s"><span class="n">3</span><h3>Scan every source</h3><p>Each source runs independently with polite rate limits; one failing source never stops the others.</p></li>
+          <li class="step reveal" style="--d:.15s"><span class="n">4</span><h3>Review &amp; apply</h3><p>One card per real vacancy, ranked by an explained score. Save, apply on the original site, track progress.</p></li>
+        </ol>
+
+        <div class="showcase reveal">
+          <div class="tabs" role="tablist" aria-label="Product screenshots">
+            <button role="tab" aria-selected="true" data-shot="match">Match analysis</button>
+            <button role="tab" aria-selected="false" data-shot="detail">Job details</button>
+            <button role="tab" aria-selected="false" data-shot="apps">Applications</button>
+            <button role="tab" aria-selected="false" data-shot="discover">Discover (light)</button>
+            <button role="tab" aria-selected="false" data-shot="sources">Sources</button>
+          </div>
+          <div class="window window-lg">
+            <div class="window-bar"><i></i><i></i><i></i><span>JobHunt Agent</span></div>
+            <img id="shot" src="./screens/match-analysis-dark.webp" width="1600" height="1000" loading="lazy"
+                 alt="Match analysis: matched and missing skills, experience and location fit, strengths, concerns and score breakdown" />
+          </div>
+          <p class="caption">Real screenshots of the app (sample resume, jobs from a live scan).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEP DIVES -->
+    <section class="section deep">
+      <div class="container deep-grid">
+        <div class="deep-card reveal">
+          <span class="kicker">AI matching, explained</span>
+          <h3>A score you can actually read</h3>
+          <p>Every job is scored on eight weighted factors. Information a listing doesn't provide is scored neutrally and shown as "n/a" — never assumed to match.</p>
+          <div class="bars" aria-label="Example score breakdown">
+            <div><span>Skills</span><i style="--w:80%"></i><em>×35</em></div>
+            <div><span>Title / role</span><i style="--w:100%"></i><em>×20</em></div>
+            <div><span>Experience</span><i style="--w:67%"></i><em>×15</em></div>
+            <div><span>Location &amp; mode</span><i style="--w:100%"></i><em>×10</em></div>
+            <div><span>Seniority · type · salary · semantic</span><i style="--w:60%"></i><em>×20</em></div>
+          </div>
+          <p class="small">Works fully without AI. Optionally connect a <b>local</b> model (Ollama, LM Studio, llama.cpp) for richer resume extraction, AI fit summaries and semantic matching — results are clearly labelled "AI-assisted".</p>
+        </div>
+        <div class="deep-card reveal" style="--d:.1s">
+          <span class="kicker">Duplicate detection</span>
+          <h3>Four listings. One job.</h3>
+          <div class="dedup" aria-hidden="true">
+            <div class="src">LinkedIn alert</div><div class="src">Remote board</div><div class="src">Aggregator</div><div class="src">Company careers</div>
+            <div class="merge">→</div>
+            <div class="one"><b>Frontend Developer</b><small>Acme · 4 sources</small></div>
+          </div>
+          <p>Matching uses source IDs, cleaned URLs (tracking parameters removed), requisition IDs, company, title, location and description similarity.
+             Different cities, requisition IDs, seniority or employment types are never merged. Ingestion is transactional, so repeated or overlapping scans can't create duplicates.</p>
+        </div>
+        <div class="deep-card reveal">
+          <span class="kicker">Availability tracking</span>
+          <h3>Evidence, not guesses</h3>
+          <ul class="statuses">
+            <li><span class="st green"></span><b>Active</b> — listed on the official board or the page is live</li>
+            <li><span class="st red"></span><b>Closed / Expired</b> — removed from the official board, "no longer accepting applications", or deadline passed</li>
+            <li><span class="st amber"></span><b>Needs verification</b> — redirected to a generic page</li>
+            <li><span class="st gray"></span><b>Not verified</b> — the site doesn't allow automated checks</li>
+          </ul>
+          <p class="small">Timeouts, blocks, logins and CAPTCHAs never mark a job closed; a "not found" page is re-checked before a job becomes unavailable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Job sources</span>
+          <h2>Legitimate sources only — and honest about the rest</h2>
+          <p>JobHunt Agent uses official public APIs and feeds, respects robots.txt and never bypasses logins or CAPTCHAs.</p>
+        </div>
+        <div class="src-grid">
+          <div class="src-card reveal"><h3><span class="st green"></span>Built in, no key</h3>
+            <p>Greenhouse · Lever · Ashby · SmartRecruiters · Recruitee · Personio · Workable · company career pages · Remotive · Remote OK · Arbeitnow · Jobicy · Himalayas · We Work Remotely · Hacker News "Who is hiring?"</p></div>
+          <div class="src-card reveal" style="--d:.05s"><h3><span class="st blue"></span>Optional, your own free key</h3>
+            <p>Adzuna · Jooble · Reddit hiring posts · web search (SearXNG or Brave) for publicly indexed LinkedIn jobs &amp; hiring posts and new company career boards.</p></div>
+          <div class="src-card reveal" style="--d:.1s"><h3><span class="st amber"></span>Via import</h3>
+            <p>LinkedIn, Naukri, Indeed, Glassdoor, Foundit, Instahyre, Wellfound, Cutshort, Hirist: import job-alert e-mails (.eml/.mbox) or paste a job/post URL and text — original links are kept. These portals don't permit automated access, so the app never scrapes them or asks for your password.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="section privacy" id="privacy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Privacy &amp; independence</span>
+          <h2>Local-first. AI-optional. Free to run.</h2>
+        </div>
+        <div class="privacy-grid">
+          <div class="p-card reveal"><h3><svg class="p-ico"><use href="#i-lock"/></svg>Your data stays on your device</h3><p>Resumes, profiles, jobs and applications live in a local database. API keys are stored in the macOS Keychain / Windows Credential Manager. Backup, export and delete are built in.</p></div>
+          <div class="p-card reveal" style="--d:.05s"><h3><svg class="p-ico"><use href="#i-cpu"/></svg>No paid AI subscription</h3><p>Matching, parsing and duplicate detection work with transparent algorithms. Local AI is optional and free; hosted AI with your own key requires explicit consent.</p></div>
+          <div class="p-card reveal" style="--d:.1s"><h3><svg class="p-ico"><use href="#i-key"/></svg>No mandatory API keys</h3><p>15 sources work out of the box. Keys only unlock optional extra sources — and they're free.</p></div>
+          <div class="p-card reveal" style="--d:.15s"><h3><svg class="p-ico"><use href="#i-cloud-off"/></svg>No cloud, no account</h3><p>No sign-up, no server, no tracking. The app talks only to the job sources you enable and runs while it's open on your computer.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="section" id="requirements">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">System requirements</span>
+          <h2>Light enough for an 8 GB laptop</h2>
+        </div>
+        <div class="req-grid">
+          <div class="req reveal">
+            <h3>macOS</h3>
+            <ul><li>macOS 11 Big Sur or later</li><li>Apple Silicon (M1, M2, M3, M4)</li><li>Intel Macs: not supported by this build</li><li>~200 MB disk</li></ul>
+          </div>
+          <div class="req reveal" style="--d:.05s">
+            <h3>Windows</h3>
+            <ul><li>Windows 10 or 11, 64-bit</li><li>Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and current Windows 10)</li><li>No admin rights needed</li><li>~200 MB disk</li></ul>
+          </div>
+          <div class="req reveal" style="--d:.1s">
+            <h3>Both</h3>
+            <ul><li>4 GB RAM minimum, 8 GB recommended (app uses ~100 MB)</li><li>Internet connection for job discovery</li><li>No GPU required</li><li>Optional local AI: 8 GB+ RAM for a 3B model</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section download" id="download">
+      <div class="container">
+        <div class="dl-panel reveal">
+          <div class="dl-head">
+            <img src="./favicon.svg" width="56" height="56" alt="" />
+            <div>
+              <h2>Download JobHunt Agent</h2>
+              <p>Latest version <b data-version>v0.1.0</b> <span class="muted" data-release-date></span> · Free · <a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest" rel="noopener">Release notes</a></p>
+            </div>
+          </div>
+          <div class="dl-options">
+            <a class="dl-card dl" data-os="mac" href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-macOS-arm64.dmg">
+              <svg class="os-ico big" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.77-.79-2.91-.77-1.5.02-2.88.87-3.65 2.21-1.56 2.7-.4 6.7 1.12 8.89.74 1.07 1.63 2.28 2.79 2.23 1.12-.04 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.96-1.09 2.7-2.17.85-1.24 1.2-2.45 1.22-2.51-.03-.01-2.33-.9-2.35-3.55zM14.15 6.03c.62-.75 1.03-1.78.92-2.82-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+              <div><b>Download for macOS</b><small>Apple Silicon · macOS 11+ · .dmg <span data-size="mac"></span></small></div>
+              <span class="arrow">↓</span>
+            </a>
+            <a class="dl-card dl" data-os="win" href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/JobHuntAgent-Windows-x64-Setup.exe">
+              <svg class="os-ico big" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.5-1v7H3v-6zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              <div><b>Download for Windows</b><small>Windows 10/11 · 64-bit · .exe <span data-size="win"></span></small></div>
+              <span class="arrow">↓</span>
+            </a>
+          </div>
+          <div class="install-notes">
+            <p><b>macOS first launch:</b> the app isn't notarised by Apple yet — right-click it → <b>Open</b> → <b>Open</b> (or System Settings → Privacy &amp; Security → <i>Open Anyway</i>).</p>
+            <p><b>Windows:</b> SmartScreen may show "unrecognised app" → <b>More info</b> → <b>Run anyway</b>. Per-user install, no admin rights.</p>
+            <p class="muted small">Verify downloads with <a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest/download/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a> · <a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases" rel="noopener">All releases</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <div class="section-head reveal"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
+        <details class="reveal"><summary>Is it really free?</summary><p>Yes. The app is open source (MIT). Every built-in source is free; optional sources use free developer keys you obtain yourself.</p></details>
+        <details class="reveal"><summary>Does it need ChatGPT, Claude or any AI subscription?</summary><p>No. All core features use local algorithms. You can optionally connect a free local model through Ollama or an OpenAI-compatible server; a hosted API with your own key is also possible, only with your explicit consent.</p></details>
+        <details class="reveal"><summary>Does it scrape LinkedIn?</summary><p>No. LinkedIn doesn't permit automated access. LinkedIn jobs and hiring posts come in through job-alert e-mails you import, URLs/text you paste, or publicly indexed search results if you configure a search provider. Original LinkedIn links are always preserved.</p></details>
+        <details class="reveal"><summary>Does it apply to jobs for me?</summary><p>No — it finds, ranks, monitors and tracks. You apply on the original site with one click, and record the application in the tracker.</p></details>
+        <details class="reveal"><summary>Does it run 24/7?</summary><p>Scheduled scans run while the app is open and your computer is awake. When the computer sleeps or shuts down, scanning pauses and resumes automatically next time.</p></details>
+        <details class="reveal"><summary>Where is my data stored?</summary><p>In your user folder (macOS: ~/Library/Application Support/JobHuntAgent, Windows: %LOCALAPPDATA%\JobHuntAgent). You can back up, export or delete it from Settings.</p></details>
+        <details class="reveal"><summary>Is there a Linux or Intel Mac version?</summary><p>Not yet. This release supports Apple Silicon Macs and 64-bit Windows. The app runs from source on other systems (see the GitHub README).</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><img src="./favicon.svg" width="26" height="26" alt="" /><span>JobHunt Agent</span></a>
+        <p>Private, local-first AI job search for macOS &amp; Windows.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How it works</a><a href="#sources">Sources</a><a href="#download">Download</a></div>
+        <div><h4>Resources</h4><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent" rel="noopener">Source code</a><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases" rel="noopener">Releases</a><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/blob/main/docs/SETUP.md" rel="noopener">Setup &amp; troubleshooting</a><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/issues" rel="noopener">Report an issue</a></div>
+        <div><h4>Trust</h4><a href="#privacy">Privacy</a><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/blob/main/docs/SOURCES.md" rel="noopener">Source policy</a><a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/blob/main/LICENSE" rel="noopener">MIT License</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> JobHunt Agent contributors · Free &amp; open source</span>
+      <span>Job board names are trademarks of their respective owners; JobHunt Agent is not affiliated with them.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
