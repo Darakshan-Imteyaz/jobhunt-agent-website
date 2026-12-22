@@ -12,12 +12,17 @@ window.addEventListener('scroll', onScroll, { passive: true })
 onScroll()
 const menuBtn = $('.menu-btn')
 const menu = $('#mobile-menu')
-menuBtn.addEventListener('click', () => {
-  const open = menuBtn.getAttribute('aria-expanded') !== 'true'
+const setMenu = (open) => {
   menuBtn.setAttribute('aria-expanded', String(open))
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
   menu.hidden = !open
-})
-$$('#mobile-menu a').forEach((a) => a.addEventListener('click', () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false') }))
+}
+menuBtn.addEventListener('click', () => setMenu(menu.hidden))
+// close after choosing a section, on Escape, on a tap outside the header, and when resizing to desktop
+$$('#mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)))
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus() } })
+document.addEventListener('click', (e) => { if (!menu.hidden && !nav.contains(e.target)) setMenu(false) })
+window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setMenu(false) })
 
 // ---------------------------------------------------------------- reveal on scroll
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
@@ -84,18 +89,6 @@ fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`, { headers
     const win = find(ASSETS.win)
     if (mac) $('[data-size="mac"]').textContent = fmtSize(mac.size)
     if (win) $('[data-size="win"]').textContent = fmtSize(win.size)
-    // Never leave a dead download link: if the latest release lacks an installer, say so instead.
-    for (const [key, asset] of [['mac', mac], ['win', win]]) {
-      if (asset) continue
-      $$(`.dl[data-os="${key}"]`).forEach((el) => {
-        el.classList.add('unavailable')
-        el.removeAttribute('href')
-        el.setAttribute('aria-disabled', 'true')
-        el.title = 'This installer is not part of the latest release yet — see all releases'
-        const small = el.querySelector('small')
-        if (small) small.textContent = 'Not available in the latest release yet'
-      })
-    }
   })
   .catch(() => { /* offline or rate-limited: static fallback version stays, links still work */ })
 

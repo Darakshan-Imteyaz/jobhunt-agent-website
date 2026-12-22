@@ -13,7 +13,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* clip (not hidden) stops horizontal bleed from decorative glows without turning <body> into a scroll container */
+html, body { overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--brand-2); text-decoration: none; }
 a:hover { color: #fff; }
@@ -45,7 +47,12 @@ p { margin: 0; }
 .menu-btn span:first-child { top: 15px; } .menu-btn span:last-child { top: 23px; }
 .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-.mobile-menu { border-top: 1px solid var(--line); padding: 10px 20px 18px; display: grid; }
+/* Mobile dropdown: positioned under the bar so it never changes the sticky header's height.
+   [hidden] must win over the display rule (author `display` otherwise overrides the UA `[hidden]` style). */
+.mobile-menu { position: absolute; top: 100%; left: 0; right: 0; display: grid; padding: 8px 20px 18px;
+  background: rgba(11, 13, 19, .97); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .8); max-height: calc(100vh - 64px); overflow-y: auto; }
+.mobile-menu[hidden] { display: none; }
 .mobile-menu a { color: var(--text); padding: 12px 4px; border-bottom: 1px solid var(--line); font-weight: 500; }
 
 /* buttons */
@@ -254,6 +261,7 @@ details p { padding: 0 22px 20px; color: var(--text-2); }
   .features, .deep-grid, .src-grid, .req-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 861px) { .mobile-menu { display: none !important; } }
 @media (max-width: 860px) {
   .nav-links, .gh-link { display: none; }
   .menu-btn { display: inline-block; }
