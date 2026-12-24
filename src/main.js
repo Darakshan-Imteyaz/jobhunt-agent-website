@@ -69,8 +69,9 @@ $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
 // ---------------------------------------------------------------- OS detection
 const ua = navigator.userAgent
 const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''
-const os = /Win/i.test(platform) || /Windows/i.test(ua) ? 'win' : /Mac/i.test(platform) || /Macintosh/i.test(ua) ? 'mac' : null
-if (os && !/iPhone|iPad|Android/i.test(ua)) $$(`.dl[data-os="${os}"]`).forEach((el) => el.classList.add('recommended'))
+const os = /Android/i.test(ua) ? 'android' : /iPhone|iPad/i.test(ua) ? null
+  : /Win/i.test(platform) || /Windows/i.test(ua) ? 'win' : /Mac/i.test(platform) || /Macintosh/i.test(ua) ? 'mac' : null
+if (os) $$(`.dl[data-os="${os}"]`).forEach((el) => el.classList.add('recommended'))
 
 // ---------------------------------------------------------------- release info (version, date, sizes)
 const setVersion = (v) => $$('[data-version]').forEach((el) => { el.textContent = v })
@@ -85,10 +86,19 @@ fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`, { headers
       $$('[data-release-date]').forEach((el) => { el.textContent = `· released ${d}` })
     }
     const find = (name) => (rel.assets || []).find((a) => a.name === name)
-    const mac = find(ASSETS.mac)
-    const win = find(ASSETS.win)
-    if (mac) $('[data-size="mac"]').textContent = fmtSize(mac.size)
-    if (win) $('[data-size="win"]').textContent = fmtSize(win.size)
+    const assets = { mac: find(ASSETS.mac), win: find(ASSETS.win), android: find(ASSETS.android) }
+    for (const [key, asset] of Object.entries(assets)) {
+      if (asset) { const el = $(`[data-size="${key}"]`); if (el) el.textContent = fmtSize(asset.size); continue }
+      // Never leave a dead download link: if the latest release lacks an installer, say so instead.
+      $$(`.dl[data-os="${key}"]`).forEach((el) => {
+        el.classList.add('unavailable')
+        el.removeAttribute('href')
+        el.setAttribute('aria-disabled', 'true')
+        el.title = 'This installer is not part of the latest release yet — see all releases'
+        const small = el.querySelector('small')
+        if (small) small.textContent = 'Not available in the latest release yet'
+      })
+    }
   })
   .catch(() => { /* offline or rate-limited: static fallback version stays, links still work */ })
 

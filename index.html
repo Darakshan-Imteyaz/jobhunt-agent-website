@@ -18,7 +18,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"JobHunt Agent","applicationCategory":"BusinessApplication",
    "operatingSystem":"macOS 11+ (Apple Silicon), Windows 10/11 (64-bit)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-   "softwareVersion":"0.1.0","downloadUrl":"https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest",
+   "softwareVersion":"0.3.0","downloadUrl":"https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest",
    "description":"Local-first desktop job-hunting agent: multi-source job discovery, duplicate detection, explainable matching, job status monitoring and application tracking."}
   </script>
   <link rel="preload" as="image" href="./screens/dashboard-dark.webp" fetchpriority="high" />
@@ -77,7 +77,7 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy reveal">
-          <span class="eyebrow"><span class="pulse"></span>Free &amp; open source · <span data-version>v0.1.0</span></span>
+          <span class="eyebrow"><span class="pulse"></span>Free &amp; open source · <span data-version>v0.3.0</span></span>
           <h1>Your private <span class="grad">AI job-hunting agent</span>, on your own computer.</h1>
           <p class="lead">
             JobHunt Agent reads your resume, searches 15+ legitimate job sources worldwide, merges duplicate listings into one card,
@@ -94,7 +94,7 @@
               <span><b>Download for Windows</b><small>Windows 10/11 · .exe</small></span>
             </a>
           </div>
-          <p class="hero-note"><span data-version>v0.1.0</span> · Free · No sign-up · <a href="#requirements">System requirements</a></p>
+          <p class="hero-note"><span data-version>v0.3.0</span> · Free · No sign-up · <a href="#requirements">System requirements</a></p>
         </div>
 
         <div class="hero-visual reveal" style="--d:.15s">
@@ -148,7 +148,7 @@
         </div>
         <div class="features">
           <article class="feature reveal"><div class="f-ico"><svg><use href="#i-file"/></svg></div><h3>Resume → profile</h3>
-            <p>Upload a PDF or DOCX. It extracts skills, experience, education and suggests target roles. Correct anything — your edits drive every search.</p></article>
+            <p>Upload a PDF or DOCX. It extracts every listed skill, your experience, education and job titles. Confirm your titles and region — they drive every search.</p></article>
           <article class="feature reveal" style="--d:.05s"><div class="f-ico"><svg><use href="#i-globe"/></svg></div><h3>Multi-source discovery</h3>
             <p>Searches company boards (Greenhouse, Lever, Ashby…), remote boards and community threads — worldwide or by country, city and remote scope.</p></article>
           <article class="feature reveal" style="--d:.1s"><div class="f-ico"><svg><use href="#i-layers"/></svg></div><h3>Duplicate-free results</h3>
@@ -178,7 +178,7 @@
         </div>
         <ol class="steps">
           <li class="step reveal"><span class="n">1</span><h3>Upload your resume</h3><p>Parsed locally into an editable profile: skills, ~years of experience, seniority and suggested roles.</p></li>
-          <li class="step reveal" style="--d:.05s"><span class="n">2</span><h3>Set preferences</h3><p>Roles, countries &amp; cities (Bengaluru = Bangalore), remote/hybrid, experience range, salary and schedule.</p></li>
+          <li class="step reveal" style="--d:.05s"><span class="n">2</span><h3>Set your basics</h3><p>The job titles you want, your countries &amp; cities (Bengaluru = Bangalore) and years of experience (±1 year matches). Optionally hide internships.</p></li>
           <li class="step reveal" style="--d:.1s"><span class="n">3</span><h3>Scan every source</h3><p>Each source runs independently with polite rate limits; one failing source never stops the others.</p></li>
           <li class="step reveal" style="--d:.15s"><span class="n">4</span><h3>Review &amp; apply</h3><p>One card per real vacancy, ranked by an explained score. Save, apply on the original site, track progress.</p></li>
         </ol>
@@ -309,7 +309,7 @@
             <img src="./favicon.svg" width="56" height="56" alt="" />
             <div>
               <h2>Download JobHunt Agent</h2>
-              <p>Latest version <b data-version>v0.1.0</b> <span class="muted" data-release-date></span> · Free · <a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest" rel="noopener">Release notes</a></p>
+              <p>Latest version <b data-version>v0.3.0</b> <span class="muted" data-release-date></span> · Free · <a href="https://github.com/Darakshan-Imteyaz/jobhunt-agent/releases/latest" rel="noopener">Release notes</a></p>
             </div>
           </div>
           <div class="dl-options">
@@ -343,7 +343,8 @@
         <details class="reveal"><summary>Does it apply to jobs for me?</summary><p>No — it finds, ranks, monitors and tracks. You apply on the original site with one click, and record the application in the tracker.</p></details>
         <details class="reveal"><summary>Does it run 24/7?</summary><p>Scheduled scans run while the app is open and your computer is awake. When the computer sleeps or shuts down, scanning pauses and resumes automatically next time.</p></details>
         <details class="reveal"><summary>Where is my data stored?</summary><p>In your user folder (macOS: ~/Library/Application Support/JobHuntAgent, Windows: %LOCALAPPDATA%\JobHuntAgent). You can back up, export or delete it from Settings.</p></details>
-        <details class="reveal"><summary>Is there a Linux or Intel Mac version?</summary><p>Not yet. This release supports Apple Silicon Macs and 64-bit Windows. The app runs from source on other systems (see the GitHub README).</p></details>
+        <details class="reveal"><summary>Will it show jobs outside my field or city?</summary><p>No. You enter the job titles you want, your region and your years of experience once; only jobs matching one of your titles, located in your region (or remote and open to your country, if you allow it) and within ±1 year of your experience are shown. You can also hide internships permanently.</p></details>
+        <details class="reveal"><summary>Is there a mobile or Linux version?</summary><p>Not yet. Releases cover Apple Silicon Macs and 64-bit Windows. The app runs from source on other systems (see the GitHub README).</p></details>
       </div>
     </section>
   </main>
